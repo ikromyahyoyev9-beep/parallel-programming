@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.18)
+project(task12_eigen LANGUAGES CXX)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(OpenMP REQUIRED)
+find_package(Eigen3 3.4 QUIET NO_MODULE)
+if(NOT Eigen3_FOUND)
+    # Eigen состоит из одних заголовков: достаточно скачать.
+    include(FetchContent)
+    FetchContent_Declare(eigen_source URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+                         SOURCE_SUBDIR do_not_configure)
+    FetchContent_MakeAvailable(eigen_source)
+    add_library(eigen_headers INTERFACE)
+    target_include_directories(eigen_headers SYSTEM INTERFACE ${eigen_source_SOURCE_DIR})
+    add_library(Eigen3::Eigen ALIAS eigen_headers)
+endif()
+
+add_library(solvers INTERFACE)
+target_include_directories(solvers INTERFACE src)
+target_link_libraries(solvers INTERFACE Eigen3::Eigen OpenMP::OpenMP_CXX)
+if(MSVC)
+    target_compile_options(solvers INTERFACE /utf-8 /arch:AVX2)
+else()
+    target_compile_options(solvers INTERFACE -march=native -Wall -Wextra)
+endif()
+
+add_executable(compare_solvers src/main.cpp)
+target_link_libraries(compare_solvers PRIVATE solvers)
+
+enable_testing()
+add_executable(test_krylov tests/test_krylov.cpp)
+target_link_libraries(test_krylov PRIVATE solvers)
+foreach(threads 1 2 5)
+    add_test(NAME krylov_threads_${threads} COMMAND test_krylov ${threads})
+endforeach()

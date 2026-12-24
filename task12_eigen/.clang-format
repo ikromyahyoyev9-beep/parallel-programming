@@ -1,0 +1,11 @@
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+SpaceAfterCStyleCast: true
+UseTab: Never
+AllowShortIfStatementsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+SpacesBeforeTrailingComments: 3
+InsertNewlineAtEOF: true
+SeparateDefinitionBlocks: Always
+InsertBraces: true

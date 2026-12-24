@@ -1,0 +1,78 @@
+threads = 2, tolerance = 1e-10, SIMD: AVX512, FMA, AVX2, AVX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2
+
+dense nonsymmetric, n = 2025
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (PartialPivLU)               143.79      125.51     1.15      -   3.7e-16   4.0e-15
+  own GMRES(30)                   475.76      259.46     1.83    390   7.9e-11   3.2e-09
+  Eigen GMRES(30)                 488.72      488.76     1.00    390   7.9e-11   3.2e-09
+  own BiCGStab                    170.53       92.50     1.84     75   4.6e-11   1.3e-09
+  Eigen BiCGSTAB                  173.12      173.44     1.00     75   1.5e-11   1.7e-10
+
+sparse nonsymmetric, n = 2025
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (SparseLU)                     4.29        4.27     1.01      -   3.7e-16   3.8e-15
+  own GMRES(30)                    11.78       10.27     1.15    390   7.8e-11   3.2e-09
+  Eigen GMRES(30)                  13.99       14.14     0.99    390   7.8e-11   3.2e-09
+  own BiCGStab                      2.01        1.97     1.02     75   6.7e-11   2.6e-09
+  Eigen BiCGSTAB                    1.60        1.60     1.01     73   8.9e-11   3.2e-09
+
+sparse nonsymmetric, n = 40000
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (SparseLU)                   163.62      162.00     1.01      -   7.0e-16   2.3e-14
+  own GMRES(30)                   923.90      403.42     2.29    791   9.9e-11   7.0e-08
+  Eigen GMRES(30)                 953.34      920.45     1.04    791   9.9e-11   7.0e-08
+  own BiCGStab                    225.66      105.29     2.14    352   8.6e-11   3.5e-08
+  Eigen BiCGSTAB                  214.39      172.50     1.24    394   3.2e-12   1.6e-09
+
+dense symmetric, n = 2025
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (PartialPivLU)               211.28      141.82     1.49      -   3.6e-16   4.0e-15
+  Cholesky (LLT)                   93.04       91.38     1.02      -   2.9e-16   5.1e-15
+  own GMRES(30)                   300.91      158.05     1.90    239   9.9e-11   2.8e-08
+  Eigen GMRES(30)                 313.92      315.09     1.00    239   9.9e-11   2.8e-08
+  own BiCGStab                    232.82      128.19     1.82    100   6.2e-11   1.3e-08
+  Eigen BiCGSTAB                  242.36      242.62     1.00     98   9.6e-11   1.5e-08
+  own CG                          160.92       89.82     1.79    137   9.3e-11   1.6e-09
+  Eigen CG                        158.79      161.36     0.98    136   9.3e-11   1.6e-09
+
+sparse symmetric, n = 2025
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (SparseLU)                     4.78        4.72     1.01      -   3.6e-16   2.8e-14
+  Cholesky (SimplicialLLT)          1.55        1.53     1.02      -   4.4e-16   2.0e-14
+  own GMRES(30)                     8.08        6.86     1.18    239   9.9e-11   2.8e-08
+  Eigen GMRES(30)                   9.22        9.19     1.00    239   9.9e-11   2.8e-08
+  own BiCGStab                      3.08        2.81     1.09     95   8.8e-11   1.5e-08
+  Eigen BiCGSTAB                    2.30        2.29     1.00    100   7.0e-11   6.3e-09
+  own CG                            2.21        2.40     0.92    137   9.3e-11   1.6e-09
+  Eigen CG                          1.77        1.73     1.02    136   9.3e-11   1.6e-09
+
+sparse symmetric, n = 40000
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  LU (SparseLU)                   192.02      192.89     1.00      -   7.0e-16   4.1e-13
+  Cholesky (SimplicialLLT)         79.19       79.07     1.00      -   1.1e-15   4.6e-13
+  own GMRES(30)                  4579.10     2390.02     1.92   4220   1.0e-10   5.2e-07
+  Eigen GMRES(30)                5522.68     4678.84     1.18   4220   1.0e-10   5.2e-07
+  own BiCGStab                    230.50      114.45     2.01    283   8.8e-11   4.6e-07
+  Eigen BiCGSTAB                  214.54      150.93     1.42    292   9.9e-11   2.1e-07
+  own CG                          150.98       78.99     1.91    389   9.4e-11   3.0e-08
+  Eigen CG                        153.18      100.94     1.52    388   9.4e-11   3.0e-08
+
+orthogonalization in GMRES, n = 2025
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  Modified Gram-Schmidt            17.28       26.29     0.66    390   7.8e-11   3.2e-09
+  Repeated Gram-Schmidt            16.73       13.72     1.22    390   7.8e-11   3.2e-09
+
+orthogonalization in GMRES, n = 40000
+  method                     1 thread,ms parallel,ms  speedup   iter  residual     error
+  Modified Gram-Schmidt           676.50      359.41     1.88    791   9.9e-11   7.0e-08
+  Repeated Gram-Schmidt           992.50      474.95     2.09    791   9.9e-11   7.0e-08
+
+Kernels, n = 40000, time in us
+  threads      SpMV       dot      axpy
+        1     231.9       5.6       9.2
+        2     123.5       3.8       5.4
+
+Kernels, n = 1000000, time in us
+  threads      SpMV       dot      axpy
+        1   10589.8     570.8     606.8
+        2    5258.5     300.7     307.0

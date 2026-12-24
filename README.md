@@ -1,1 +1,5 @@
-# parallel-programming
+# Параллельное программирование
+
+Яхёев Икром, группа 25181
+
+Задача 12 (Eigen): [task12_eigen](task12_eigen)
