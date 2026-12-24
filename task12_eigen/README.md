@@ -3,7 +3,7 @@
 Собственные параллельные (OpenMP) решатели GMRES(30), BiCGStab и CG и их сравнение с решателями Eigen
 на плотных, разреженных и симметричных матрицах.
 
-Презентация с результатами: [docs/presentation.pptx](docs/presentation.pptx).
+Презентация с результатами: [PDF](docs/presentation.pdf), [PPTX](docs/presentation.pptx).
 
 ## Что решается
 
